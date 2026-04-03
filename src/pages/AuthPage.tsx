@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import {
   Eye, EyeOff, ArrowRight, ArrowLeft, CheckCircle2,
-  GitBranch, MonitorSmartphone, IdCard, Mail, Lock, User, Phone
+  GitBranch, MonitorSmartphone, IdCard, Mail, Lock, User, Phone,
+  Moon, Sun
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -39,9 +40,11 @@ const onboardingQuestions = [
 
 interface AuthPageProps {
   onNavigate: (path: string) => void;
+  darkMode: boolean;
+  onToggleDark: () => void;
 }
 
-export function AuthPage({ onNavigate }: AuthPageProps) {
+export function AuthPage({ onNavigate, darkMode, onToggleDark }: AuthPageProps) {
   const [mode, setMode] = useState<AuthMode>('login');
   const [step, setStep] = useState<RegisterStep>(1);
   const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
@@ -82,23 +85,30 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
   return (
     <div className="min-h-screen flex">
       {/* Left brand panel */}
-      <div className="hidden lg:flex flex-1 hero-gradient hero-grid flex-col justify-between p-12 relative overflow-hidden">
+      <div className={cn("hidden lg:flex flex-1 flex-col justify-between p-12 relative overflow-hidden", darkMode ? "hero-gradient hero-grid" : "hero-gradient-light bg-muted/30")}>
         <div>
           <button onClick={() => onNavigate('/')} className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center">
-              <span className="text-white font-black">CS</span>
-            </div>
-            <span className="font-bold text-white text-lg">CoderSupport</span>
+            <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-9 h-9" />
+            <span className={cn("font-bold text-lg", darkMode ? "text-white" : "text-foreground")}>CoderSupport</span>
+          </button>
+          <button
+            onClick={onToggleDark}
+            className={cn("absolute top-6 right-6 p-2 rounded-lg transition-colors", 
+              darkMode ? "bg-white/10 hover:bg-white/20 text-white" : "bg-primary/10 hover:bg-primary/20 text-primary"
+            )}
+            aria-label="Tema almashtirish"
+          >
+            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
         </div>
 
-        <div className="text-white">
+        <div className={darkMode ? "text-white" : "text-foreground"}>
           <h2 className="text-4xl font-extrabold mb-4 leading-tight">
             O'zbekiston IT<br />
-            <span className="gradient-text">Ekotizimiga</span><br />
+            <span className={cn("gradient-text", !darkMode && "text-primary")}>Ekotizimiga</span><br />
             Xush Kelibsiz
           </h2>
-          <p className="text-white/70 text-lg leading-relaxed mb-8">
+          <p className={cn("text-lg leading-relaxed mb-8", darkMode ? "text-white/70" : "text-muted-foreground")}>
             O'rganish, isbotlash, daromad topish va ish topish — hammasi bitta platformada.
           </p>
 
@@ -107,18 +117,18 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
               { emoji: '🤖', text: 'AI Tutor sizning bilimingizni tahlil qiladi' },
               { emoji: '👨‍🏫', text: '500+ tajribali Mentor bilan ishlang' },
               { emoji: '🎓', text: 'Blockchain tekshiriladigan sertifikat oling' },
-              { emoji: '💰', text: 'Escrow bilan xavfsiz freelance qiling' },
+              { emoji: '💰', text: 'Escrow tizimi bilan xavfsiz freelance qiling' },
             ].map(item => (
               <div key={item.text} className="flex items-center gap-3">
                 <span className="text-xl">{item.emoji}</span>
-                <span className="text-white/80 text-sm">{item.text}</span>
+                <span className={cn("text-sm", darkMode ? "text-white/80" : "text-muted-foreground")}>{item.text}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Floating stats card */}
-        <div className="glass rounded-2xl p-5 animate-float">
+        <div className={cn("glass rounded-2xl p-5 animate-float", darkMode ? "bg-white/5" : "bg-primary/5")}>
           <div className="grid grid-cols-2 gap-4">
             {[
               { value: '10,000+', label: 'Faol talaba' },
@@ -127,16 +137,16 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
               { value: '3,200+', label: 'Bitiruvchi' },
             ].map(s => (
               <div key={s.label}>
-                <div className="text-xl font-bold text-white">{s.value}</div>
-                <div className="text-white/60 text-xs">{s.label}</div>
+                <div className={cn("text-xl font-bold", darkMode ? "text-white" : "text-foreground")}>{s.value}</div>
+                <div className={cn("text-xs", darkMode ? "text-white/60" : "text-muted-foreground")}>{s.label}</div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Decorative circles */}
-        <div className="absolute top-1/2 right-0 w-80 h-80 bg-primary/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-accent/10 rounded-full" />
+        <div className={cn("absolute rounded-full", darkMode ? "bg-primary/10" : "bg-primary/5")} style={{ top: '50%', right: 0, width: '20rem', height: '20rem', transform: 'translateY(-50%) translateX(50%)' }} />
+        <div className={cn("absolute rounded-full", darkMode ? "bg-accent/10" : "bg-accent/5")} style={{ bottom: '5rem', left: '25%', width: '10rem', height: '10rem' }} />
       </div>
 
       {/* Right form panel */}
@@ -144,9 +154,7 @@ export function AuthPage({ onNavigate }: AuthPageProps) {
         {/* Mobile logo */}
         <div className="lg:hidden px-6 pt-6 pb-4 flex items-center gap-2">
           <button onClick={() => onNavigate('/')} className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-white text-xs font-black">CS</span>
-            </div>
+            <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-8 h-8" />
             <span className="font-bold text-foreground">CoderSupport</span>
           </button>
         </div>

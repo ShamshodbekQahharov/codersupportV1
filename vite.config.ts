@@ -14,5 +14,8 @@ export default defineConfig({
     strictPort: true,
     host: true,
     allowedHosts: true,
+  },
+  optimizeDeps: {
+    exclude: ['@anthropic-ai/sdk']
   }
 });

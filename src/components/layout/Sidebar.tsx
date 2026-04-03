@@ -72,9 +72,7 @@ export function Sidebar({ collapsed, onCollapse, currentPath, onNavigate, role, 
         'h-16 flex items-center border-b border-border flex-shrink-0 transition-all duration-200',
         collapsed ? 'px-4 justify-center' : 'px-5 gap-3'
       )}>
-        <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-xs font-black">CS</span>
-        </div>
+        <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-8 h-8 flex-shrink-0" />
         {!collapsed && (
           <div className="overflow-hidden">
             <p className="font-bold text-foreground text-sm leading-tight">CoderSupport</p>

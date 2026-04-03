@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import {
   ArrowRight, CheckCircle2, Users, BookOpen, Trophy, Star,
   Brain, Code2, Briefcase, FolderKanban, Play, ChevronRight,
-  Zap, Shield, TrendingUp, Menu, X, GraduationCap, BadgeCheck
+  Zap, Shield, TrendingUp, Menu, X, GraduationCap, BadgeCheck,
+  Moon, Sun
 } from 'lucide-react';
 import { mockCourses, mockMentors } from '../data/mockData';
 import { CourseCard } from '../components/cards/CourseCard';
@@ -18,9 +19,11 @@ const typewriterTexts = [
 
 interface LandingPageProps {
   onNavigate: (path: string) => void;
+  darkMode: boolean;
+  onToggleDark: () => void;
 }
 
-export function LandingPage({ onNavigate }: LandingPageProps) {
+export function LandingPage({ onNavigate, darkMode, onToggleDark }: LandingPageProps) {
   const [typeIdx, setTypeIdx] = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [charIdx, setCharIdx] = useState(0);
@@ -143,9 +146,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       )}>
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
-              <span className="text-white text-sm font-black">CS</span>
-            </div>
+            <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-8 h-8" />
             <span className="font-bold text-foreground">CoderSupport</span>
           </div>
 
@@ -157,7 +158,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             ))}
           </div>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2">
+            <button
+              onClick={onToggleDark}
+              className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"
+              aria-label="Tema almashtirish"
+            >
+              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <button
               onClick={() => onNavigate('/login')}
               className="px-4 py-2 text-sm font-medium text-foreground hover:bg-muted rounded-lg transition-colors"
@@ -174,7 +182,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
           <button
             className="md:hidden p-2 rounded-lg hover:bg-muted"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => { setMenuOpen(!menuOpen); }}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -183,6 +191,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="md:hidden bg-card border-t border-border px-4 py-4 space-y-2">
+            <button
+              onClick={onToggleDark}
+              className="flex items-center gap-2 w-full text-left py-2 text-sm text-muted-foreground hover:text-foreground"
+            >
+              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              {darkMode ? 'Yorug\'tema' : 'Qorong\'u tema'}
+            </button>
             {['Kurslar', 'Mentorlar', 'Ish e\'lonlari', 'Loyihalar', 'AI Tutor'].map(item => (
               <button key={item} className="block w-full text-left py-2 text-sm text-muted-foreground hover:text-foreground">
                 {item}
@@ -197,7 +212,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </nav>
 
       {/* Hero */}
-      <section className="hero-gradient hero-grid relative overflow-hidden pt-32 pb-20 px-4">
+      <section className={cn("hero-grid relative overflow-hidden pt-32 pb-20 px-4", darkMode ? "hero-gradient" : "hero-gradient-light")}>
         <div className="absolute inset-0 overflow-hidden">
           {[...Array(20)].map((_, i) => (
             <div
@@ -221,15 +236,15 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             O'zbekistonning #1 IT Ta'lim Platformasi
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-4 animate-fade-in leading-tight" style={{ animationDelay: '100ms' }}>
+          <h1 className={cn("text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 animate-fade-in leading-tight", darkMode ? "text-white" : "text-foreground")} style={{ animationDelay: '100ms' }}>
             Zamonaviy{' '}
-            <span className="gradient-text">
+            <span className={cn("gradient-text", !darkMode && "text-primary")}>
               {displayed}<span className="animate-pulse">|</span>
             </span>
           </h1>
 
-          <p className="text-lg text-white/70 max-w-2xl mx-auto mb-8 animate-fade-in leading-relaxed" style={{ animationDelay: '200ms' }}>
-            O'rganish, isbotlash, daromad va ish topish — hammasi <strong className="text-white">yagona platformada</strong>.
+          <p className={cn("text-lg max-w-2xl mx-auto mb-8 animate-fade-in leading-relaxed", darkMode ? "text-white/70" : "text-muted-foreground")} style={{ animationDelay: '200ms' }}>
+            O'rganish, isbotlash, daromad va ish topish — hammasi <strong className={darkMode ? "text-white" : "text-foreground"}>yagona platformada</strong>.
             AI Tutor, sifatli Mentorlar, Escrow bozor.
           </p>
 
@@ -243,9 +258,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             </button>
             <button
               onClick={() => onNavigate('/courses')}
-              className="flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 border border-white/20 text-white font-medium rounded-xl text-base hover:bg-white/20 transition-all backdrop-blur-sm"
+              className={cn("flex items-center justify-center gap-2 px-8 py-3.5 font-medium rounded-xl text-base transition-all backdrop-blur-sm",
+                darkMode 
+                  ? "bg-white/10 border border-white/20 text-white hover:bg-white/20" 
+                  : "bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20"
+              )}
             >
-              <Play size={16} className="fill-white" />
+              <Play size={16} className={darkMode ? "fill-white" : "fill-primary"} />
               Demo ko'rish
             </button>
           </div>
@@ -255,9 +274,9 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             {stats.map(stat => {
               const Icon = stat.icon;
               return (
-                <div key={stat.label} className="flex items-center gap-2 text-white/80">
-                  <Icon size={16} className="text-primary" />
-                  <span className="font-bold text-white">{stat.value}</span>
+                <div key={stat.label} className={cn("flex items-center gap-2", darkMode ? "text-white/80" : "text-muted-foreground")}>
+                  <Icon size={16} className={darkMode ? "text-primary" : "text-primary"} />
+                  <span className={cn("font-bold", darkMode ? "text-white" : "text-foreground")}>{stat.value}</span>
                   <span className="text-sm">{stat.label}</span>
                 </div>
               );
@@ -496,13 +515,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 px-4 hero-gradient text-white">
+      <section className={cn("py-20 px-4", darkMode ? "hero-gradient" : "hero-gradient-light")}>
         <div className="max-w-3xl mx-auto text-center">
           <div className="text-5xl mb-4">🚀</div>
-          <h2 className="text-3xl font-extrabold mb-4">
-            O'zbekiston IT kelajagini <span className="gradient-text">birga quramiz</span>
+          <h2 className={cn("text-3xl font-extrabold mb-4", darkMode ? "text-white" : "text-foreground")}>
+            O'zbekiston IT kelajagini <span className={cn("gradient-text", !darkMode && "text-primary")}>birga quramiz</span>
           </h2>
-          <p className="text-white/70 mb-8 text-lg">
+          <p className={cn("mb-8 text-lg", darkMode ? "text-white/70" : "text-muted-foreground")}>
             10,000+ talaba allaqachon CoderSupport bilan o'rganmoqda. Siz ham bugun boshlang.
           </p>
           <button
@@ -512,7 +531,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             Hoziroq boshlash
             <ArrowRight size={20} />
           </button>
-          <p className="text-white/50 text-sm mt-4">Kredit karta talab qilinmaydi · Bepul boshlang</p>
+          <p className={cn("text-sm mt-4", darkMode ? "text-white/50" : "text-muted-foreground")}>Kredit karta talab qilinmaydi · Bepul boshlang</p>
         </div>
       </section>
 
@@ -522,9 +541,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-white text-xs font-black">CS</span>
-                </div>
+                <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-8 h-8" />
                 <span className="font-bold">CoderSupport</span>
               </div>
               <p className="text-sm opacity-60 leading-relaxed">

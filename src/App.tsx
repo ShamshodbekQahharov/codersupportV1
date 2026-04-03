@@ -60,7 +60,13 @@ export default function App() {
   const [role, setRole]                         = useState<'student' | 'mentor' | 'employer'>('student')
   const [collapsed, setCollapsed]               = useState(false)
   const [mobileOpen, setMobileOpen]             = useState(false)
-  const [darkMode, setDarkMode]                 = useState(false)
+  const [darkMode, setDarkMode]                 = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('darkMode')
+      if (saved !== null) return JSON.parse(saved)
+    }
+    return false
+  })
 
   // ── Dark mode ──────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -69,6 +75,7 @@ export default function App() {
     } else {
       document.documentElement.classList.remove('dark')
     }
+    localStorage.setItem('darkMode', JSON.stringify(darkMode))
   }, [darkMode])
 
   // ── Role sync on path change ───────────────────────────────────────────────
@@ -93,8 +100,8 @@ export default function App() {
 
   // ── Public pages (no shell) ───────────────────────────────────────────────
   if (isPublicPath(path)) {
-    if (path === '/') return <LandingPage onNavigate={navigate} />
-    return <AuthPage onNavigate={navigate} />
+    if (path === '/') return <LandingPage onNavigate={navigate} darkMode={darkMode} onToggleDark={() => setDarkMode(!darkMode)} />
+    return <AuthPage onNavigate={navigate} darkMode={darkMode} onToggleDark={() => setDarkMode(!darkMode)} />
   }
 
   // ── Authenticated shell ───────────────────────────────────────────────────

@@ -26,6 +26,11 @@
   }
 }
 
+/* Ensure Tailwind dark mode works with .dark class */
+.dark {
+  color-scheme: dark;
+}
+
 /* ── CoderSupport Brand Palette ─────────────────────────────────────────────── */
 :root {
   --background: 220 33% 98%;
@@ -253,6 +258,22 @@
 
 /* ── Hero gradient background ─────────────────────────────────────────── */
 .hero-gradient {
+  background: linear-gradient(135deg,
+    hsl(222 47% 7%) 0%,
+    hsl(222 50% 10%) 40%,
+    hsl(240 35% 12%) 70%,
+    hsl(222 47% 7%) 100%);
+}
+
+.hero-gradient-light {
+  background: linear-gradient(135deg,
+    hsl(220 33% 98%) 0%,
+    hsl(222 35% 96%) 40%,
+    hsl(220 30% 94%) 70%,
+    hsl(222 33% 98%) 100%);
+}
+
+.dark .hero-gradient {
   background: linear-gradient(135deg,
     hsl(222 47% 7%) 0%,
     hsl(222 50% 10%) 40%,

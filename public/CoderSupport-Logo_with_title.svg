@@ -1,0 +1,9 @@
+<svg width="800" height="200" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Icon -->
+                <path d="M25 50L45 30M25 50L45 70M25 50H70C78.2843 50 85 43.2843 85 35V25" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M65 75C65 80.5228 60.5228 85 55 85H30" stroke="#7C3AED" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M75 55C75 59 71 63 67 63C71 63 75 67 75 71C75 67 79 63 83 63C79 63 75 59 75 55Z" fill="#7C3AED"/>
+                
+                <!-- Text -->
+                <text x="110" y="65" font-family="'Inter', sans-serif" font-weight="800" font-size="42" fill="#0F172A">Coder<tspan fill="#2563EB">Support</tspan></text>
+            </svg>

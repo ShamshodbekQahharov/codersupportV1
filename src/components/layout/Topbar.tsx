@@ -44,9 +44,7 @@ export function Topbar({ sidebarOpen, onToggleSidebar, darkMode, onToggleDark, o
 
       {/* Logo (mobile) */}
       <div className="lg:hidden flex items-center gap-2 font-bold text-foreground">
-        <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center">
-          <span className="text-white text-xs font-black">CS</span>
-        </div>
+        <img src="/CoderSupport-Icon.svg" alt="CoderSupport" className="w-7 h-7" />
         <span className="text-sm">CoderSupport</span>
       </div>
 

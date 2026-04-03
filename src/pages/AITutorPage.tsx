@@ -107,26 +107,54 @@ export function AITutorPage() {
     setMessages(prev => [...prev, userMsg]);
     setLoading(true);
 
-    setTimeout(() => {
-      const aiMsg: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: generateAIResponse(msg),
-        timestamp: new Date().toISOString(),
-      };
-      setMessages(prev => [...prev, aiMsg]);
-      setLoading(false);
-    }, 1500);
+    const aiResponse = await generateAIResponse(msg);
+    const aiMsg: Message = {
+      id: (Date.now() + 1).toString(),
+      role: 'assistant',
+      content: aiResponse,
+      timestamp: new Date().toISOString(),
+    };
+    setMessages(prev => [...prev, aiMsg]);
+    setLoading(false);
   };
 
-  const generateAIResponse = (question: string): string => {
+  const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+
+const generateAIResponse = async (question: string): Promise<string> => {
+  try {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent`,
+      {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'X-goog-api-key': API_KEY
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `Sen CoderSupport AI Tutor - O'zbek tilida javob beradigan IT mentor. 
+Quyidagi savolga To'liq va tushunarli javob ber, kod misollari bilan. Savol: ${question}`
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,
+          }
+        })
+      }
+    );
+    const data = await response.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Kechirasman, javob olishda xatolik yuz berdi.';
+  } catch (error) {
+    console.error('Gemini API error:', error);
     const q = question.toLowerCase();
     if (q.includes('closure') || q.includes('usecallback') || q.includes('callback')) {
       return CALLBACK_ANSWER;
     }
-    const topic = question.slice(0, 30);
-    return DEFAULT_ANSWER_PARTS.join('\n').replace('{topic}', topic);
-  };
+    return DEFAULT_ANSWER_PARTS.join('\n').replace('{topic}', question.slice(0, 30));
+  }
+};
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {

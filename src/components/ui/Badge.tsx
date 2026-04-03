@@ -55,10 +55,10 @@ export function DirectionBadge({ direction }: { direction: string }) {
 
 export function LevelBadge({ level }: { level: string }) {
   const configs: Record<string, { color: string; label: string }> = {
-    Probation: { color: 'bg-gray-500/10 text-gray-600 border-gray-500/20', label: 'Probation' },
-    Beginner: { color: 'bg-blue-500/10 text-blue-600 border-blue-500/20', label: 'Beginner' },
-    Junior: { color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20', label: 'Junior' },
-    Expert: { color: 'bg-amber-500/10 text-amber-600 border-amber-500/20', label: '⭐ Expert' },
+    Probation: { color: 'bg-muted text-muted-foreground border-border', label: 'Probation' },
+    Beginner: { color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20', label: 'Beginner' },
+    Junior: { color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20', label: 'Junior' },
+    Expert: { color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20', label: '⭐ Expert' },
   };
   const cfg = configs[level] ?? configs['Beginner'];
   return (
